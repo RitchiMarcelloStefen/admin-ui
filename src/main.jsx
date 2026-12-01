@@ -29,7 +29,8 @@ createRoot(document.getElementById('root')).render(
     <OrganismLoginPanel />
     <TemplateCenter />
     <PageLogin />
-    */}
     <PageRegister />
+    */}
+    <App />
   </StrictMode>,
 )
