@@ -1,10 +1,11 @@
 import { useState } from 'react'
+import { Link } from 'react-router-dom'
 import Button from '../Elements/Button'
 import CheckBox from '../Elements/CheckBox'
 import GoogleLogo from '../Elements/GoogleLogo'
 import LabeledInput from '../Elements/LabeledInput'
 
-function FormSignUp({ onSwitch }) {
+function FormSignUp() {
   const [message, setMessage] = useState('')
 
   function handleSubmit(event) {
@@ -60,13 +61,12 @@ function FormSignUp({ onSwitch }) {
       </button>
 
       <div className="mt-8 text-center">
-        <button
-          type="button"
-          onClick={onSwitch}
+        <Link
+          to="/login"
           className="font-semibold text-primary hover:underline"
         >
-          Login
-        </button>
+          Sign In Here
+        </Link>
       </div>
     </>
   )

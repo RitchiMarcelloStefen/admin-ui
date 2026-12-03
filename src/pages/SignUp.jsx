@@ -1,10 +1,10 @@
 import AuthLayout from '../assets/components/Layouts/AuthLayout'
 import FormSignUp from '../assets/components/Fragments/FormSignUp'
 
-function SignUp({ onSwitch }) {
+function SignUp() {
   return (
     <AuthLayout title="Create an account">
-      <FormSignUp onSwitch={onSwitch} />
+      <FormSignUp />
     </AuthLayout>
   )
 }
