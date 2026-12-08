@@ -17,6 +17,10 @@ import MovieSVG from "../../icons/Movie.svg?react";
 import OtherSVG from "../../icons/Others.svg?react";
 import ShoppingSVG from "../../icons/Shopping.svg?react";
 import TransportSVG from "../../icons/Trasnport.svg?react";
+import ArrowUpRightSVG from "../../icons/arrow-up-right.svg?react";
+import EditSVG from "../../icons/edit.svg?react";
+import MastercardSVG from "../../icons/Mastercard-Logo 1.svg?react";
+import AwardSVG from "../../icons/Award.svg?react";
 
 const createIcon =
   (SVG) =>
@@ -71,6 +75,10 @@ const Icon = {
   ArrowRight: createArrowIcon("right"),
   ArrowDown: createArrowIcon("down"),
   ArrowUp: createArrowIcon("up"),
+  Edit: createIcon(EditSVG),
+  Mastercard: createIcon(MastercardSVG),
+  Award: createIcon(AwardSVG),
+  ArrowUpRight: createIcon(ArrowUpRightSVG),
 };
 
 export default Icon;

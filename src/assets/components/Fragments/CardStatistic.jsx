@@ -1,0 +1,22 @@
+import Card from "../Elements/Card";
+import BarsDataset from "../Elements/BarsDataset";
+
+function CardStatistic({ data }) {
+  return (
+    <>
+    <Card
+      title="Statistics"
+      				desc={
+          <>
+            <select className="font-bold text-2xl ">
+              <option>Weekly Comparison</option>
+            </select>
+            <BarsDataset dataset={data} />
+          </>
+        }
+        />
+        </>
+  );
+}
+
+export default CardStatistic;
