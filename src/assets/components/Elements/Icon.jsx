@@ -8,38 +8,69 @@ import SettingSVG from "../../icons/Settings.svg?react";
 import DetailSVG from "../../icons/Icon.svg?react";
 import ChevronRightSVG from "../../icons/chevrons-right.svg?react";
 import LogoutSVG from "../../icons/Icon2.svg?react";
+import AdobeSVG from "../../icons/Adobe.svg?react";
+import FigmaSVG from "../../icons/Figma.svg?react";
+import FoodSVG from "../../icons/Food.svg?react";
+import GamepadSVG from "../../icons/gamepad-2.svg?react";
+import HouseSVG from "../../icons/Housing.svg?react";
+import MovieSVG from "../../icons/Movie.svg?react";
+import OtherSVG from "../../icons/Others.svg?react";
+import ShoppingSVG from "../../icons/Shopping.svg?react";
+import TransportSVG from "../../icons/Trasnport.svg?react";
+
+const createIcon =
+  (SVG) =>
+  ({ size = 24, color = "currentColor", ...props }) =>
+    <SVG width={size} height={size} stroke={color} {...props} />;
+
+const createArrowIcon = (direction) =>
+  ({ size = 24, color = "currentColor", ...props }) => {
+    const paths = {
+      right: "M5 12h14m-7-7 7 7-7 7",
+      down: "M12 5v14m-7-7 7 7 7-7",
+      up: "M12 19V5m-7 7 7-7 7 7",
+    };
+
+    return (
+      <svg
+        width={size}
+        height={size}
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke={color}
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        {...props}
+      >
+        <path d={paths[direction]} />
+      </svg>
+    );
+  };
 
 const Icon = {
-  Overview: ({ size = 24, color = "currentColor", ...props }) => (
-    <OverviewSVG width={size} height={size} stroke={color} {...props} />
-  ),
-  Transaction: ({ size = 24, color = "currentColor", ...props }) => (
-    <TransactionSVG width={size} height={size} stroke={color} {...props} />
-  ),
-  Balance: ({ size = 24, color = "currentColor", ...props }) => (
-    <BalanceSVG width={size} height={size} stroke={color} {...props} />
-  ),
-  Bill: ({ size = 24, color = "currentColor", ...props }) => (
-    <BillSVG width={size} height={size} stroke={color} {...props} />
-  ),
-  Expense: ({ size = 24, color = "currentColor", ...props }) => (
-    <ExpenseSVG width={size} height={size} stroke={color} {...props} />
-  ),
-  Goal: ({ size = 24, color = "currentColor", ...props }) => (
-    <GoalSVG width={size} height={size} stroke={color} {...props} />
-  ),
-  Setting: ({ size = 24, color = "currentColor", ...props }) => (
-    <SettingSVG width={size} height={size} stroke={color} {...props} />
-  ),
-  Detail: ({ size = 24, color = "currentColor", ...props }) => (
-    <DetailSVG width={size} height={size} stroke={color} {...props} />
-  ),
-  ChevronRight: ({ size = 24, color = "currentColor", ...props }) => (
-    <ChevronRightSVG width={size} height={size} stroke={color} {...props} />
-  ),
-  Logout: ({ size = 24, color = "currentColor", ...props }) => (
-    <LogoutSVG width={size} height={size} stroke={color} {...props} />
-  ),
+  Overview: createIcon(OverviewSVG),
+  Transaction: createIcon(TransactionSVG),
+  Balance: createIcon(BalanceSVG),
+  Bill: createIcon(BillSVG),
+  Expense: createIcon(ExpenseSVG),
+  Goal: createIcon(GoalSVG),
+  Setting: createIcon(SettingSVG),
+  Detail: createIcon(DetailSVG),
+  ChevronRight: createIcon(ChevronRightSVG),
+  Logout: createIcon(LogoutSVG),
+  Adobe: createIcon(AdobeSVG),
+  Figma: createIcon(FigmaSVG),
+  Food: createIcon(FoodSVG),
+  Gamepad: createIcon(GamepadSVG),
+  House: createIcon(HouseSVG),
+  Movie: createIcon(MovieSVG),
+  Other: createIcon(OtherSVG),
+  Shopping: createIcon(ShoppingSVG),
+  Transport: createIcon(TransportSVG),
+  ArrowRight: createArrowIcon("right"),
+  ArrowDown: createArrowIcon("down"),
+  ArrowUp: createArrowIcon("up"),
 };
 
 export default Icon;

@@ -2,7 +2,7 @@ import "./App.css";
 import SignInPage from "./pages/SignIn";
 import SignUpPage from "./pages/SignUp";
 import ErrorPage from "./pages/error";
-import PageDashboard from "./latihan/pages/PageDashboard";
+import DashboardPage from "./pages/dashboard";
 import BalancePage from "./pages/balance";
 import { createBrowserRouter, RouterProvider } from "react-router-dom";
 
@@ -10,12 +10,12 @@ function App() {
   const myRouter = createBrowserRouter([
     {
       path: "/dashboard",
-      element: <PageDashboard />,
+      element: <DashboardPage />,
       errorElement: <ErrorPage />,
     },
     {
       path: "/",
-      element: <PageDashboard />,
+      element: <DashboardPage />,
       errorElement: <ErrorPage />,
     },
     {
