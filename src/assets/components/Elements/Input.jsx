@@ -6,6 +6,7 @@ function Input(props) {
     icon = false,
     backgroundColor = false,
     border = "border-gray-03",
+    className = "",
     ...rest
   } = props;
 
@@ -15,6 +16,7 @@ function Input(props) {
         className={`py-3 pl-4 text-sm rounded-md w-full border text-gray-01 
           ${border} focus:border-black focus:outline-none focus:ring-0 
           ${backgroundColor || ""}
+          ${className}
         `}
         id={id}
         {...rest}
