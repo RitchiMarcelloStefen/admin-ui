@@ -1,16 +1,18 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
+import PropTypes from 'prop-types'
 import Button from '../Elements/Button'
 import CheckBox from '../Elements/CheckBox'
 import GoogleLogo from '../Elements/GoogleLogo'
 import LabeledInput from '../Elements/LabeledInput'
 
-function FormSignIn() {
-  const [message, setMessage] = useState('')
+function FormSignIn({ onSubmit, errorMessage, isSubmitting }) {
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
 
-  function handleSubmit(event) {
-    event.preventDefault()
-    setMessage('Authentication is not connected yet.')
+  function handleSubmit(e) {
+    e.preventDefault()
+    onSubmit(email, password)
   }
 
   return (
@@ -22,6 +24,8 @@ function FormSignIn() {
           type="email"
           placeholder="hello@example.com"
           autoComplete="email"
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
         />
         <LabeledInput
           id="password"
@@ -29,6 +33,8 @@ function FormSignIn() {
           type="password"
           placeholder="Enter your password"
           autoComplete="current-password"
+          value={password}
+          onChange={(e) => setPassword(e.target.value)}
         />
         <div className="flex items-center justify-between gap-3">
           <CheckBox id="remember-me" label="Keep me signed in" />
@@ -36,8 +42,14 @@ function FormSignIn() {
             Forgot password?
           </button>
         </div>
-        <Button type="submit">Login</Button>
-        {message && <p role="status" className="text-center text-sm text-gray-02">{message}</p>}
+        <Button type="submit" disabled={isSubmitting}>
+          {isSubmitting ? 'Signing in...' : 'Login'}
+        </Button>
+        {errorMessage && (
+          <p role="alert" className="text-center text-sm text-red-600">
+            {errorMessage}
+          </p>
+        )}
       </form>
 
       <div className="my-7 flex items-center gap-4 text-xs text-gray-03">
@@ -64,6 +76,12 @@ function FormSignIn() {
       </div>
     </>
   )
+}
+
+FormSignIn.propTypes = {
+  onSubmit: PropTypes.func.isRequired,
+  errorMessage: PropTypes.string,
+  isSubmitting: PropTypes.bool,
 }
 
 export default FormSignIn

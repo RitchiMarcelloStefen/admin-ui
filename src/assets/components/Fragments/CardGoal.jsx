@@ -1,4 +1,4 @@
-import React from "react";
+import PropTypes from "prop-types";
 import Card from "../Elements/Card";
 import Icon from "../Elements/Icon";
 import CompositionExample from "../Elements/CompositionExample";
@@ -62,5 +62,12 @@ function CardGoal(props) {
     </>
   );
 }
+
+CardGoal.propTypes = {
+  data: PropTypes.shape({
+    presentAmount: PropTypes.oneOfType([PropTypes.number, PropTypes.string]).isRequired,
+    targetAmount: PropTypes.oneOfType([PropTypes.number, PropTypes.string]).isRequired,
+  }).isRequired,
+};
 
 export default CardGoal;
